@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ezbookkeeping
+    env: docker
+    plan: free
+    dockerfile: ./Dockerfile
+    ports:
+      - port: 8080
+        protocol: HTTP
+    envVars:
+      - key: TZ
+        value: Asia/Singapore # Change to your timezone
+    disk:
+      name: ezbookkeeping-data
+      mountPath: /ezbookkeeping/data
+      sizeGB: 1
